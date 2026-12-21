@@ -72,14 +72,21 @@ svg {
 }
 .btn,
 .actions,
-.social,
 footer,
 footer a {
   display: flex;
   align-items: center;
 }
 footer {
-  justify-content: space-between;
+  justify-content: center;
+  margin-top: 26px;
+  gap: clamp(4px, 1vw, 10px);
+  font-size: 23px;
+}
+footer a {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
 }
 em {
   font-style: normal;
@@ -171,11 +178,6 @@ p {
 .intro .actions {
   gap: 14px;
 }
-.social {
-  gap: 22px;
-  font-size: 23px;
-}
-.social a:hover,
 footer a:hover {
   color: var(--accent);
   transform: translateY(-3px);
@@ -250,12 +252,6 @@ dialog p {
   margin: 6px 0 22px;
 }
 
-footer {
-  margin-top: 26px;
-}
-footer a {
-  gap: 9px;
-}
 @media (max-width: 1000px) {
   .wrap {
     width: 90%;
@@ -276,8 +272,7 @@ footer a {
     padding: 48px 0 22px;
     text-align: center;
   }
-  .actions,
-  .social {
+  .actions {
     justify-content: center;
   }
   .intro h1 {
@@ -304,9 +299,6 @@ footer a {
     gap: 0;
   }
 
-  footer {
-    font-size: 14px;
-  }
 }
 @media (max-width: 400px) {
   .actions .btn {

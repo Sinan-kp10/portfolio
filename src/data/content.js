@@ -7,7 +7,7 @@ export const profile = {
     "I'm a full-stack developer based in Kerala, India, driven by curiosity and a passion for technology. As a self-directed learner, I enjoy exploring new technologies, researching how things work, and solving real-world problems through practical development.",
     "I enjoy working across the entire development process, from creating intuitive user interfaces to building reliable backend systems, with a strong focus on performance, scalability, and optimization. I'm always looking for opportunities to expand my knowledge, refine my skills, and find better ways to build software.",
   ],
-  email: '',
+  email: 'sinankp9503@gmail.com',
   github: 'https://github.com/Sinan-kp10',
   linkedin: 'https://www.linkedin.com/in/muhammed-sinan-kp-853057383',
 }

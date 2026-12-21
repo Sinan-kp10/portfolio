@@ -1,12 +1,12 @@
 import React from 'react'
-import { Mail, ArrowUp } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { profile } from '../../data/content'
 const mail = 'mailto:' + profile.email
 
 function Socials() {
   return (
-    <div className="social">
+    <footer>
       <a href={mail} aria-label="Email" title="Email">
         <Mail />
       </a>
@@ -16,7 +16,7 @@ function Socials() {
       <a target="_blank" rel="noopener noreferrer" href={profile.linkedin} aria-label="LinkedIn">
         <FaLinkedin />
       </a>
-    </div>
+    </footer>
   )
 }
 
@@ -42,12 +42,7 @@ export default function Contact() {
   return (
     <section id="Contact">
       <ContactPanel />
-      <footer>
-        <Socials />
-        <a href="#Home">
-          Back to top <ArrowUp size={17} />
-        </a>
-      </footer>
+      <Socials />
     </section>
   )
 }
