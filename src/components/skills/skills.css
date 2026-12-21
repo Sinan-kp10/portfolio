@@ -1,0 +1,168 @@
+#Skills {
+  display: grid;
+  grid-template-columns: 1fr 41%;
+  column-gap: 6%;
+  align-items: start;
+}
+.skillColumn {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+}
+.skillIntro {
+  position: sticky;
+  top: 115px;
+}
+.skillIntro h2 {
+  margin-bottom: 20px;
+}
+.discipline {
+  border-top: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+.discipline h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 32px);
+}
+.discipline button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  letter-spacing: -0.04em;
+  text-align: left;
+  padding: 22px 0 12px;
+}
+.discipline svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.discipline button svg:last-child {
+  margin-left: auto;
+  transition: transform 0.3s;
+}
+.discipline button:hover,
+.discipline button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.discipline button:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+.skillBlock {
+  transition: opacity 0.3s;
+}
+.skillBox.focused .skillBlock:not(.selected, .held) {
+  opacity: 0.32;
+}
+.skillBlock.selected {
+  z-index: 1;
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+.discipline ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 40px;
+  gap: 6px 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+.discipline li:not(:last-child):after {
+  content: '/';
+  color: var(--accent);
+  padding: 0 10px;
+}
+@media (max-width: 760px) {
+  #Skills {
+    display: block;
+  }
+  .skillIntro {
+    position: static;
+    margin-bottom: 30px;
+  }
+  .discipline ul {
+    margin-left: 0;
+  }
+  .discipline ul {
+    font-size: 14px;
+  }
+  .discipline button {
+    gap: 10px;
+  }
+}
+.skillBox {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 510px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(#e6c78b20 1px, transparent 1px) center/18px 18px;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+.skillRack {
+  display: grid;
+  grid-template-columns: repeat(6, 12.5cqw);
+  justify-content: center;
+  gap: 2.6cqw;
+  padding-top: 4cqw;
+}
+.skillBlock {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  box-shadow:
+    inset 0 0 0 1px #ffffff18,
+    0 3px 7px #0003;
+  cursor: grab;
+  touch-action: none;
+}
+.skillBlock svg {
+  width: 70%;
+  height: 70%;
+  pointer-events: none;
+}
+.skillBlock.held {
+  cursor: grabbing;
+  z-index: 2;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skillBlock:hover,
+  .skillBlock.held {
+    outline: 2px solid var(--accent);
+    box-shadow:
+      0 0 0 4px #141413,
+      0 0 16px #e6c78b77;
+  }
+  .skillBlock:hover:not(.held) {
+    z-index: 1;
+  }
+  body:has(.skillBlock:hover, .skillBlock.held) .target-cursor {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .skillBox {
+    margin: auto;
+    max-width: 410px;
+  }
+}
+@media (max-height: 680px) {
+  .skillIntro {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skillBox {
+    aspect-ratio: auto;
+    padding-bottom: 24px;
+  }
+  .skillBlock {
+    cursor: auto;
+    touch-action: auto;
+  }
+}

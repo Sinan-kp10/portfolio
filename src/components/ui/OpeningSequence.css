@@ -1,0 +1,90 @@
+.openingSequence {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .openingSequence {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: radial-gradient(circle at center, #30291f, var(--paper) 60%);
+    animation: openCurtain 440ms 1560ms cubic-bezier(.76, 0, .18, 1) forwards;
+  }
+
+  .openingSignature {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-size: min(22vmin, 112px);
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -.065em;
+    animation: positionSignature 480ms 530ms cubic-bezier(.2,.8,.2,1) both,
+      sealMark 220ms 1250ms ease-in forwards;
+  }
+
+  .openingSignature svg {
+    width: .96em;
+    height: .96em;
+  }
+
+  .openingSignature span {
+    animation: signLetter 310ms calc(650ms + var(--order) * 60ms) cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .openingSignature span:not(:last-child) {
+    color: var(--ink);
+  }
+
+  .openingSequence path {
+    stroke-dasharray: 1;
+    animation: drawMark 650ms ease-out both;
+  }
+
+  .openingSequence::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: currentColor;
+    box-shadow: 0 0 16px currentColor;
+    animation: splitMark 180ms 1390ms cubic-bezier(.7, 0, .2, 1) both;
+  }
+
+  .openingSequence:not([data-revealing]) ~ main #Home * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drawMark {
+  0% { stroke-dashoffset: 1; }
+  0%, 55% { fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+
+@keyframes positionSignature {
+  from { transform: translateX(calc(50% - .48em)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes signLetter {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sealMark {
+  to { scale: .6 0; }
+}
+
+@keyframes splitMark {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes openCurtain {
+  from { clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 50%, 100% 50%, 100% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 100% 100%, 100% 100%, 0 100%); }
+}

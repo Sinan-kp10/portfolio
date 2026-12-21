@@ -1,0 +1,36 @@
+.contactPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: radial-gradient(circle at 82% 135%, #57432c, transparent 55%), var(--panel);
+  border: 1px solid var(--line);
+  color: white;
+  padding: clamp(26px, 4vw, 52px);
+  border-radius: 26px;
+}
+.contactPanel h2 {
+  font-size: clamp(42px, 4.5vw, 64px);
+  margin-bottom: 12px;
+}
+.contactPanel p {
+  font-size: 17px;
+}
+.inquiries {
+  display: grid;
+  gap: 12px;
+  min-width: 220px;
+}
+.inquiries a {
+  justify-content: space-between;
+}
+@media (max-width: 760px) {
+  .contactPanel {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 18px;
+  }
+  .inquiries {
+    margin-top: 8px;
+  }
+}

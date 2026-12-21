@@ -1,0 +1,193 @@
+#Home {
+  padding: 20px 0 44px;
+  border: 0;
+}
+#root {
+  overflow-x: clip;
+}
+.ribbon {
+  color: #2d2b27;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  height: clamp(104px, 12.78vw, 260px);
+  overflow: hidden;
+}
+.ribbon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ribbon text {
+  fill: var(--ink);
+  font-size: 48px;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.letters {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  white-space: nowrap;
+}
+.letters span {
+  display: inline-block;
+  transform-origin: left bottom;
+}
+.letters span:last-child {
+  color: var(--accent);
+}
+.intro .opening {
+  margin-bottom: -0.1em;
+}
+#Projects h2 {
+  font-size: min(9.85vw, 5vw + 20px, 72px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #Home {
+    --hero-ease: cubic-bezier(.18,.82,.22,1);
+  }
+  .intro .role span {
+    display: inline-block;
+    transform-origin: bottom;
+    animation: unfoldRole 650ms var(--hero-ease) calc(220ms + var(--word) * 90ms) backwards;
+  }
+  .role svg {
+    animation: draw 580ms 750ms backwards;
+  }
+  .intro p {
+    animation: revealCopy 650ms var(--hero-ease) 460ms backwards;
+  }
+  .intro .btn {
+    animation: enter 520ms var(--hero-ease) 620ms backwards;
+  }
+  .intro .btn:focus-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .intro .btn:last-child {
+    animation-delay: 710ms;
+  }
+  .hero img {
+    animation: revealArtwork 1150ms var(--hero-ease) -80ms backwards;
+  }
+  .opening span {
+    animation: roll 0.83s cubic-bezier(0.18, 0.83, 0.2, 1) calc(var(--step) * 430ms - 90ms) backwards;
+  }
+  h2.letters span {
+    --hidden: clamp(0, calc(1 - var(--amount, 1) * 1.65 + var(--step) * 0.65), 1);
+    transform: translateY(calc(125% * var(--hidden))) rotate(calc(18deg * var(--hidden)))
+      scaleY(calc(1 + 0.5 * var(--hidden)));
+  }
+  .deck article {
+    scale: calc(1 - var(--depth, 0) * 0.065);
+    transform-origin: 50% 0;
+  }
+}
+@keyframes unfoldRole {
+  from { transform: perspective(8em) rotateX(-90deg); }
+  to { transform: perspective(8em) rotateX(0); }
+}
+@keyframes revealCopy {
+  from { clip-path: inset(0 0 100%); transform: translateY(.8em); }
+  to { clip-path: inset(0); transform: none; }
+}
+@keyframes revealArtwork {
+  from {
+    clip-path: polygon(0 110%, 100% 135%, 100% 135%, 0 110%);
+    transform: scale(.9) rotate(-3deg);
+  }
+  to {
+    clip-path: polygon(0 -25%, 100% 0, 100% 135%, 0 110%);
+    transform: none;
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateY(130%) rotate(21deg) scaleY(1.4);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.readingProgress {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.deck {
+  display: grid;
+  gap: 7vh;
+}
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.deck article {
+  position: relative;
+  scroll-margin-top: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #About .bio {
+    mask-image: linear-gradient(
+      to bottom,
+      black var(--read, 100%),
+      #0005 calc(var(--read, 100%) + 1.45em)
+    );
+  }
+}
+#About p + p {
+  margin-top: 1em;
+}
+#About p {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(18px, 2.1vw, 28px);
+  line-height: 1.6;
+  letter-spacing: normal;
+  word-spacing: .05em;
+  font-weight: 400;
+  color: var(--ink);
+}
+#Skills {
+  padding: 55px 0;
+}
+#Contact {
+  padding: 40px 0;
+  border: none;
+}
+@media (max-width: 760px) {
+  #Home {
+    padding-bottom: 24px;
+    gap: 24px;
+  }
+
+  .deck {
+    gap: 36px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 780px) and (min-width: 951px) {
+  .deck article {
+    position: sticky;
+    top: calc(100px + var(--index) * 14px);
+  }
+  .deck {
+    padding-bottom: 10vh;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .readingProgress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  .proximity-visual [data-word] {
+    display: inline-block;
+    transition: color 160ms, transform 160ms;
+    color: color-mix(in oklab, var(--accent) calc(var(--near, 0) * 100%), var(--ink));
+    transform: translateY(calc(-.075em * var(--near, 0)));
+  }
+  .proximity-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proximity-visual {
+    display: none;
+  }
+}
